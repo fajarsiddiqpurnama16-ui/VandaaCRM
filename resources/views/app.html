@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="/Vandaa_icon_nobg.png">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <style>
+            .page-loader-overlay,
+            #page-loader-startup {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483647;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #fff;
+                opacity: 1;
+                transition: opacity 250ms ease;
+            }
+            .page-loader-overlay:not(.page-loader-hidden) {
+                animation: page-loader-fade-in 250ms ease both;
+            }
+            @keyframes page-loader-fade-in {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .page-loader-image,
+            #page-loader-startup img {
+                display: block;
+                width: min(72vw, 220px);
+                max-height: 96px;
+                object-fit: contain;
+            }
+            .page-loader-hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .page-loader-overlay,
+                #page-loader-startup {
+                    transition: none;
+                    animation: none;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        {{viteReactRefresh}}
+        {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+        {{.Head}}
+    </head>
+    <body class="antialiased">
+        <div id="page-loader-startup" role="status" aria-label="Memuat halaman">
+            <img src="/vandaa-logo.png" alt="">
+        </div>
+        <script>
+            document.getElementById('page-loader-startup').dataset.startedAt = String(performance.now());
+        </script>
+        {{.Body}}
+    </body>
+</html>
